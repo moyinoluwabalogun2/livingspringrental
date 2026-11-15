@@ -1,0 +1,302 @@
+
+/* =========================================
+   LIVING SPRING — PAYMENT CALLBACK
+   Responsive Payment Status Page
+========================================= */
+
+.page {
+  display: grid;
+  place-items: center;
+
+  min-height: 72vh;
+
+  padding: clamp(3rem, 8vw, 6rem) 1rem;
+
+  background: var(--cream);
+}
+
+
+/* =========================================
+   PAYMENT STATUS CARD
+========================================= */
+
+.card {
+  width: min(100%, 650px);
+  min-width: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  padding: clamp(1.35rem, 5vw, 2.75rem);
+
+  background: var(--white);
+
+  box-shadow: var(--shadow-md);
+
+  text-align: center;
+}
+
+
+/* =========================================
+   STATUS ICON
+========================================= */
+
+.statusIcon {
+  display: grid;
+  place-items: center;
+
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 1.25rem;
+
+  border-radius: 50%;
+
+  background: rgba(180, 35, 24, 0.08);
+  color: #9d3b30;
+}
+
+.success .statusIcon {
+  background: rgba(24, 128, 77, 0.09);
+  color: #18804d;
+}
+
+.pending .statusIcon {
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-dark);
+}
+
+
+/* =========================================
+   HEADINGS AND DESCRIPTION
+========================================= */
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 0.8rem;
+
+  color: var(--gold-dark);
+
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card h1 {
+  margin: 0;
+
+  color: var(--navy);
+
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 510px;
+
+  margin: 1.1rem auto 0;
+
+  color: var(--muted-dark);
+
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+
+/* =========================================
+   TEST PAYMENT NOTICE
+========================================= */
+
+.testNotice {
+  margin: 1.1rem auto 0;
+
+  border: 1px solid rgba(176, 127, 20, 0.3);
+  border-radius: 12px;
+
+  padding: 0.7rem 1rem;
+
+  background: rgba(212, 175, 55, 0.11);
+  color: #805b0c;
+
+  font-size: 0.83rem;
+  font-weight: 850;
+}
+
+
+/* =========================================
+   TRANSACTION DETAILS
+========================================= */
+
+.details {
+  display: grid;
+  gap: 0;
+
+  margin-top: 1.6rem;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  padding: 0.2rem 1.1rem;
+
+  background: var(--cream);
+
+  text-align: left;
+}
+
+.details > div {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  gap: 0.8rem;
+  align-items: center;
+
+  border-bottom: 1px solid var(--border);
+
+  padding: 0.85rem 0;
+}
+
+.details > div:last-child {
+  border-bottom: 0;
+}
+
+.details span {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+.details strong {
+  min-width: 0;
+
+  color: var(--navy);
+
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  text-align: right;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+
+  margin-top: 1.55rem;
+}
+
+.actions form {
+  width: 100%;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+
+  width: 100%;
+  min-height: 48px;
+
+  border-radius: 999px;
+
+  padding: 0.7rem 1rem;
+
+  font: inherit;
+
+  font-size: 0.85rem;
+  font-weight: 850;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: none;
+
+  background: var(--navy);
+  color: var(--white);
+}
+
+.secondaryButton {
+  border: 1px solid var(--border);
+
+  background: var(--white);
+  color: var(--navy);
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   PAYMENT INFORMATION NOTICE
+========================================= */
+
+.helpNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+
+  margin-top: 1.5rem;
+
+  border-top: 1px solid var(--border);
+
+  padding-top: 1.15rem;
+
+  color: var(--muted);
+
+  text-align: left;
+}
+
+.helpNotice svg {
+  flex: 0 0 auto;
+
+  margin-top: 0.1rem;
+
+  color: var(--gold-dark);
+}
+
+.helpNotice p {
+  margin: 0;
+
+  font-size: 0.77rem;
+  line-height: 1.65;
+}
+
+
+/* =========================================
+   RESPONSIVE — SMALL PHONES
+========================================= */
+
+@media (max-width: 520px) {
+  .card {
+    border-radius: 20px;
+  }
+
+  .details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .details strong {
+    text-align: left;
+  }
+}
