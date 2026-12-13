@@ -122,6 +122,24 @@ export default function Navbar() {
     };
   }, []);
 
+  // LS_MOBILE_NAV_POLISH_V1
+  // Release the mobile scroll lock on desktop.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1041px)');
+
+    const closeOnDesktop = () => {
+      if (desktop.matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    desktop.addEventListener('change', closeOnDesktop);
+
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, []);
+
   function closeMenu() {
     setMenuOpen(
       false
@@ -238,6 +256,15 @@ export default function Navbar() {
             />
           )}
         </button>
+
+        {menuOpen && (
+          <button
+            type="button"
+            className={styles.backdrop}
+            onClick={closeMenu}
+            aria-label="Close navigation menu"
+          />
+        )}
 
         <nav
           id="main-navigation"

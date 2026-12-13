@@ -14,6 +14,8 @@ import {
   MEDIA_LIMITS,
 } from '@/lib/media';
 
+import { requireServerAdmin, adminApiErrorResponse } from '@/lib/serverAdminAuth';
+
 export const runtime =
   'nodejs';
 
@@ -174,6 +176,24 @@ export async function POST(
           status: 400,
         }
       );
+    }
+
+    if (body.origin !== undefined && !isUploadOrigin(body.origin)) {
+      return NextResponse.json(
+        { error: 'Invalid upload origin.' },
+        { status: 400 }
+      );
+    }
+
+    if (origin === 'admin') {
+      try {
+        await requireServerAdmin(request);
+      } catch (error) {
+        return adminApiErrorResponse(
+          error,
+          'Admin verification failed.'
+        );
+      }
     }
 
     const rootFolder =

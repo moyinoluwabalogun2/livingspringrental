@@ -40,6 +40,8 @@ import {
 } from '@/lib/firebase';
 
 import {
+  getAvailableQuantity,
+  getPublicLocation,
   isPublicProperty,
   normalizeProperty,
   type PropertyRecord,
@@ -107,8 +109,7 @@ function findUnit(
       (
         unit
       ) =>
-        unit.status ===
-        'available'
+        getAvailableQuantity(unit) > 0
     );
 
   return (
@@ -340,10 +341,7 @@ export default function BookingRequestClient() {
             property.locationSlug,
 
           locationLabel:
-            property.address ||
-            property.location ||
-            bookingConfig
-              .defaultIsaraLocation,
+            getPublicLocation(property),
         };
       }
 
@@ -421,12 +419,17 @@ export default function BookingRequestClient() {
       bookingContext
         .unitName ||
       'Short-Let'
+    )}&propertyId=${encodeURIComponent(
+      bookingContext.propertyId || ''
+    )}&service=shortlet&location=${encodeURIComponent(
+      bookingContext.locationLabel
     )}`;
 
   const unitUnavailable =
-    selectedUnit &&
-    selectedUnit.status !==
-      'available';
+    Boolean(
+      selectedUnit &&
+      getAvailableQuantity(selectedUnit) === 0
+    );
 
   if (loading) {
     return (
@@ -918,7 +921,7 @@ export default function BookingRequestClient() {
                     This unit is
                     currently marked
                     {
-                      ` ${selectedUnit.status}`
+                      ` ${selectedUnit?.status === "available" ? "fully booked" : (selectedUnit?.status ?? "unavailable")}`
                     }.
                     Contact Living
                     Spring for the

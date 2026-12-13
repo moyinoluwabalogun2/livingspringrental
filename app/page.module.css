@@ -2842,3 +2842,80 @@ label > span {
     transform: none;
   }
 }
+
+/* LS_LAUNCH_HERO_POLISH_V1 */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .heroImage img {
+    animation: lsHeroImageReveal 16s ease-out both;
+    transform-origin: center center;
+  }
+
+  .heroBadge {
+    animation:
+      lsHeroContentReveal 650ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      80ms both;
+  }
+
+  .heroContent h1 {
+    animation:
+      lsHeroContentReveal 800ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      160ms both;
+  }
+
+  .heroContent > p {
+    animation:
+      lsHeroContentReveal 800ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      260ms both;
+  }
+
+  .heroActions {
+    animation:
+      lsHeroContentReveal 800ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      350ms both;
+  }
+
+  .heroTrust {
+    animation:
+      lsHeroContentReveal 800ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      440ms both;
+  }
+}
+
+@keyframes lsHeroContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lsHeroImageReveal {
+  from {
+    transform: scale(1.055);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (
+  max-width: 680px
+) and (
+  prefers-reduced-motion: no-preference
+) {
+  .heroImage img {
+    animation-duration: 11s;
+  }
+}

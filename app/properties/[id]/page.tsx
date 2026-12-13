@@ -889,6 +889,12 @@ export default function PropertyDetailsPage() {
       selectedUnitName
     )}&price=${encodeURIComponent(
       priceText
+    )}&propertyId=${encodeURIComponent(
+      property.id
+    )}&service=${encodeURIComponent(
+      property.serviceType
+    )}&location=${encodeURIComponent(
+      publicLocation
     )}`;
 
   const bookingHref =

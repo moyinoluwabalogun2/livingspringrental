@@ -633,7 +633,7 @@ PublishApplicationCard({
 
       const response =
         await fetch(
-          '/api/admin/listing-applications/renewal',
+          '/api/admin/listing-applications/renewal/request',
           {
             method:
               'POST',

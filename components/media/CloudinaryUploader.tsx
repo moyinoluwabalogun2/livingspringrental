@@ -26,6 +26,8 @@ import {
   MediaScope,
 } from '@/lib/media';
 
+import { auth } from '@/lib/firebase';
+
 import styles
   from './CloudinaryUploader.module.css';
 
@@ -415,6 +417,20 @@ CloudinaryUploader({
       resourceType:
         MediaResourceType
     ) => {
+      let adminToken: string | undefined;
+
+      if (origin === 'admin') {
+        const currentUser = auth.currentUser;
+
+        if (!currentUser) {
+          throw new Error(
+            'Please sign in as an administrator before uploading.'
+          );
+        }
+
+        adminToken = await currentUser.getIdToken();
+      }
+
       const response =
         await fetch(
           '/api/cloudinary/signature',
@@ -424,6 +440,9 @@ CloudinaryUploader({
             headers: {
               'Content-Type':
                 'application/json',
+              ...(adminToken
+                ? { Authorization: `Bearer ${adminToken}` }
+                : {}),
             },
 
             body:

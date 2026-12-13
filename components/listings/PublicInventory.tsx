@@ -41,6 +41,7 @@ import {
 } from '@/lib/firebase';
 
 import {
+  getAvailableQuantity,
   isPublicProperty,
   normalizeProperty,
   type PropertyRecord,
@@ -274,8 +275,7 @@ function getLowestPrice(
       (
         unit
       ) =>
-        unit.status ===
-        'available'
+        getAvailableQuantity(unit) > 0
     );
 
   const unitsToCheck =
@@ -646,8 +646,7 @@ export default function PublicInventory({
                 (
                   unit
                 ) =>
-                  unit.status ===
-                  'available'
+                  getAvailableQuantity(unit) > 0
               );
 
             const matchesKeyword =

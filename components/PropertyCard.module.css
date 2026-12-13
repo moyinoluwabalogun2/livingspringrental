@@ -677,3 +677,49 @@
       none;
   }
 }
+
+/* LS_LAUNCH_PROPERTY_CARD_POLISH_V1 */
+
+/* Accessible focus for keyboard navigation */
+
+.card:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+/* Subtle cinematic shading on property photos */
+
+.media::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to top,
+    rgba(7, 17, 31, 0.24),
+    transparent 45%
+  );
+
+  opacity: 0;
+
+  transition: opacity 300ms ease;
+}
+
+/* Hover effects only for devices with hover support */
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .media::after {
+    opacity: 1;
+  }
+}
+
+/* Respect accessibility motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .media::after {
+    transition: none;
+  }
+}
