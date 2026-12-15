@@ -581,6 +581,50 @@ function initialState():
   };
 }
 
+function removeUndefinedForFirestore<T>(
+  value: T
+): T {
+  if (Array.isArray(value)) {
+    return value.map(
+      (item: unknown) =>
+        item === undefined
+          ? null
+          : removeUndefinedForFirestore(item)
+    ) as T;
+  }
+
+  if (
+    value !== null &&
+    typeof value === 'object'
+  ) {
+    const prototype =
+      Object.getPrototypeOf(value);
+
+    if (
+      prototype === Object.prototype ||
+      prototype === null
+    ) {
+      const entries =
+        Object.entries(
+          value as Record<string, unknown>
+        )
+          .filter(
+            ([, item]) =>
+              item !== undefined
+          )
+          .map(
+            ([key, item]) => [
+              key,
+              removeUndefinedForFirestore(item),
+            ]
+          );
+
+      return Object.fromEntries(entries) as T;
+    }
+  }
+
+  return value;
+}
 function cleanStrings(
   values:
     string[]
@@ -2647,6 +2691,9 @@ export default function PropertyForm({
         serverTimestamp(),
     };
 
+    const safePayload =
+      removeUndefinedForFirestore(payload);
+
     try {
       if (
         propertyId
@@ -2658,7 +2705,7 @@ export default function PropertyForm({
             propertyId
           ),
 
-          payload
+          safePayload
         );
       } else {
         await addDoc(
@@ -2668,7 +2715,7 @@ export default function PropertyForm({
           ),
 
           {
-            ...payload,
+            ...safePayload,
 
             createdAt:
               serverTimestamp(),
